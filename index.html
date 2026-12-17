@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Promoções de Tangará</title>
-<meta name="claude:search" content="App de promoções de supermercado, pensado para celular, com as ofertas dos mercados da cidade por dia. No topo, um destaque compara o preço de leite condensado, creme de leite e leite integral e mostra o mercado mais barato. A pessoa filtra por mercado e categoria, busca um produto, ordena por preço e compartilha ofertas pelo WhatsApp. Visual limpo em verde, com etiquetas de preço amarelas e selo de desconto verde.">
+<meta name="claude:search" content="App de promoções de supermercado, pensado para celular, com as ofertas dos mercados da cidade por dia. No topo, um destaque compara o preço de leite condensado, creme de leite e leite integral e mostra o mercado mais barato. A pessoa filtra por mercado e categoria, busca um produto e ordena por preço. Visual limpo em verde, com etiquetas de preço amarelas e selo de desconto verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
@@ -89,6 +89,7 @@ main{padding-block:18px 40px}
 .val{font-size:12px;color:var(--soft);display:flex;gap:4px 10px;flex-wrap:wrap}
 .val .urg{color:var(--hot);font-weight:700}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.sem-wa .wa{display:none}
 .wa:hover{border-color:var(--accent);color:var(--accent)}
 .wa svg{width:18px;height:18px;color:#25a244}
 .empty{text-align:center;padding:40px 16px;color:var(--soft)}
@@ -177,6 +178,8 @@ var FOTOS = {
      fonte    chave de FONTES;  pag  página do encarte (opcional)
      grupo    chave de DESTAQUES, para entrar na comparação do topo (opcional)
      nome, marca, foto  nome para exibir, marca e chave de FOTOS (opcionais) */
+// Botões de compartilhar no WhatsApp: true mostra, false esconde
+var WHATSAPP = false;
 var MERCADOS = {
   atacadao: { nome: "Atacadão", cor: "#0f766e", encarte: "A" },
   bigmaster: { nome: "Supermercado BigMaster", cor: "#7c3aed", encarte: "B" },
@@ -677,6 +680,7 @@ if (typeof module !== "undefined") module.exports = Promo;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const base = Promo.hoje();
+document.documentElement.classList.toggle("sem-wa", !WHATSAPP);
 const chaves = Object.keys(MERCADOS);
 const nomeM = k => (MERCADOS[k] || {nome:k}).nome;
 const curto = k => nomeM(k).replace("Supermercado ", "");
@@ -767,7 +771,7 @@ function render(){
       <div class="price"><div>${pct ? `<div class="de">de ${esc(Promo.reais(o.de))}</div>` : ""}<span class="por">${esc(Promo.reais(o.por))}</span></div>${pct ? `<span class="off">−${pct}%</span>` : ""}</div>
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ""}
       <div class="val"><span class="${urg ? "urg" : ""}">${esc(Promo.validade(o, base))}</span><span>${esc(fonteCurta(o))}</span></div>
-      <a class="wa" href="${esc(Promo.linkWhats(txt))}" target="_blank" rel="noopener">${waIcon}Compartilhar no WhatsApp</a>
+      ${WHATSAPP ? `<a class="wa" href="${esc(Promo.linkWhats(txt))}" target="_blank" rel="noopener">${waIcon}Compartilhar no WhatsApp</a>` : ""}
     </li>`;
   }).join("");
   const top = atual.slice(0, 15).map(o => "- " + Promo.nomeItem(o) + ", " + curto(o.mercado) + ": " + Promo.reais(o.por));
