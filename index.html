@@ -1083,7 +1083,6 @@ const chaves = Object.keys(MERCADOS);
 const nomeM = k => (MERCADOS[k] || {nome:k}).nome;
 const curto = k => nomeM(k).replace("Supermercado ", "");
 const juntar = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " e " + a[a.length - 1];
-const fonteCurta = o => { const f = FONTES[o.fonte]; return f ? "Encarte de " + Promo.dataBR(f.data).slice(0, 5) + (o.pag ? ", pág. " + o.pag : "") : ""; };
 const fonteTxt = o => { const f = FONTES[o.fonte]; return f ? f.nome + " de " + Promo.dataBR(f.data) + (o.pag ? ", pág. " + o.pag : "") : ""; };
 const cats = ["todas", ...Array.from(new Set(OFERTAS.map(o => o.cat))).sort((a,b) => a.localeCompare(b,"pt-BR"))];
 const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.2-.5-.4z"/></svg>';
@@ -1192,7 +1191,7 @@ function render(){
       <h3>${esc(o.nome || o.produto)}</h3><div class="un">${o.marca ? "Marca: " + esc(o.marca) + " · " : ""}${o.un ? esc(o.un) + " · " : ""}${esc(o.cat)}</div>
       <div class="price"><div>${pct ? `<div class="de">de ${esc(Promo.reais(o.de))}</div>` : ""}<span class="por">${esc(Promo.reais(o.por))}</span></div>${pct ? `<span class="off">−${pct}%</span>` : ""}</div>
       ${o.obs ? `<p class="obs">${esc(o.obs)}</p>` : ""}
-      <div class="val"><span class="${urg ? "urg" : ""}">${esc(Promo.validade(o, base))}</span><span>${esc(fonteCurta(o))}</span></div>
+      <div class="val"><span class="${urg ? "urg" : ""}">${esc(Promo.validade(o, base))}</span></div>
       ${WHATSAPP ? `<a class="wa" href="${esc(Promo.linkWhats(txt))}" target="_blank" rel="noopener">${waIcon}Compartilhar no WhatsApp</a>` : ""}
     </li>`;
   }).join("");
