@@ -54,6 +54,7 @@ input.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .hc li .it{display:flex;gap:10px;align-items:center}
 .pos{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:800;font-size:13px;flex:none}
 .hc ol li:first-child .pos{background:var(--flag);border-color:var(--flag);color:#fff}
+.hc ol li.falta,.hc ol li.falta>span:last-child{color:var(--soft);font-weight:500}
 .hc .nota{font-size:12px;color:var(--soft);margin:0}
 .hl .wa{margin-top:14px;max-width:420px;background:var(--card)}
 .ctrl{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px;margin-top:16px}
@@ -185,8 +186,9 @@ var FONTES = {
   A: { nome: "Encarte Dia Parceirão do Atacadão", data: "2026-12-17", nota: "válido só em 17/12" },
   B: { nome: "Encarte Mega Quinta Verde do BigMaster", data: "2026-12-17", nota: "o encarte traz só a data de 17/12" }
 };
+// marcas (opcional): marcas que sempre aparecem na comparação, mesmo sem oferta no dia
 var DESTAQUES = [
-  { id: "condensado", nome: "Leite condensado", nota: "O BigMaster também tem mistura láctea condensada Triângulo 395 g por R$ 4,19, mas ela não é leite condensado." },
+  { id: "condensado", nome: "Leite condensado", marcas: ["Moça", "Piracanjuba"], nota: "O BigMaster também tem mistura láctea condensada Triângulo 395 g por R$ 4,19, mas ela não é leite condensado." },
   { id: "creme", nome: "Creme de leite" },
   { id: "integral", nome: "Leite integral" }
 ];
@@ -732,8 +734,10 @@ function destaque(dia){
       linhas.push("- " + d.nome + ": " + Promo.nomeItem(c.melhor) + (c.melhor.marca ? ", marca " + c.melhor.marca : "") + ", " + p + " no " + curto(c.melhor.mercado));
     }
     const lis = c.itens.map((o, i) => `<li><span class="it"><span class="pos">${i + 1}º</span>${o.foto && FOTOS[o.foto] ? `<img src="${esc(FOTOS[o.foto])}" alt="">` : ""}<span><b>${esc(curto(o.mercado))}</b> · ${esc(Promo.nomeItem(o))}${o.marca ? ", marca " + esc(o.marca) : ""}</span></span><span>${esc(Promo.reais(o.por))}</span></li>`).join("");
-    const miss = "";
-    return `<div class="hc"><h3>${esc(d.nome)}</h3><div class="verd">${verd}</div><p class="rkh">Ranking de preço</p><ol class="rk">${lis}</ol>${miss}${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ""}</div>`;
+    const falta = (d.marcas || []).filter(x => !c.itens.some(o => Promo.normal(o.marca).startsWith(Promo.normal(x))));
+    const miss = falta.map(x => `<li class="falta"><span>${esc(d.nome)} <b>${esc(x)}</b></span><span>Sem oferta</span></li>`).join("");
+    if (c.melhor && falta.length) linhas.push("  (" + juntar(falta) + ": sem oferta nos encartes)");
+    return `<div class="hc"><h3>${esc(d.nome)}</h3><div class="verd">${verd}</div><p class="rkh">Ranking de preço</p><ol class="rk">${lis}${miss}</ol>${d.nota ? `<p class="nota">${esc(d.nota)}</p>` : ""}</div>`;
   }).join("");
   $("hl-wa").href = Promo.linkWhats(linhas.join("\n"));
   $("hl-wa").innerHTML = waIcon + "Compartilhar os leites no WhatsApp";
