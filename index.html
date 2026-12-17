@@ -100,6 +100,12 @@ main{padding-block:18px 40px}
 .more a svg{color:#fff}
 footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft);font-size:13px}
 footer p{margin:0 0 6px}
+.cmp{margin-bottom:26px}
+.cmp h2{margin:0;font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.cmp .sub{margin:2px 0 14px;color:var(--soft);font-size:14px}
+.ppu{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-top:1px}
+.verd .ppu{margin-top:4px}
+.cmp .more{margin-top:14px}
 .herobox{border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0 / .25);line-height:0}
 .hero{display:block;width:100%;height:auto}
 .hero-m{display:none}
@@ -267,6 +273,12 @@ footer p{margin:0 0 6px}
 
 <main class="band">
  <div class="wrap">
+  <section class="cmp" id="cmpbox" aria-labelledby="cmp-t" hidden>
+   <h2 id="cmp-t">Mesmo produto, marcas diferentes</h2>
+   <p class="sub">Onde está o melhor preço. Quando o tamanho muda, o ranking usa o preço por kg, litro ou unidade.</p>
+   <div class="hlg" id="cmp"></div>
+   <div class="more"><button type="button" id="cmp-mais">Ver todos os comparativos</button></div>
+  </section>
   <div class="sum"><b id="conta"></b><span class="note">Preços copiados dos encartes. Confira na loja antes de comprar.</span></div>
   <ul class="grid" id="lista"></ul>
   <div class="empty" id="vazio" hidden><b id="vazio-t">Nenhuma oferta encontrada</b><span id="vazio-s">Tente outro produto, mercado ou categoria.</span></div>
@@ -319,6 +331,74 @@ var DESTAQUES = [
   { id: "condensado", nome: "Leite condensado", marcas: ["Moça", "Piracanjuba"], nota: "O BigMaster também tem mistura láctea condensada Triângulo 395 g por R$ 4,19, mas ela não é leite condensado." },
   { id: "creme", nome: "Creme de leite" },
   { id: "integral", nome: "Leite integral" }
+];
+// TIPOS: comparativo automático do mesmo tipo de produto com marcas ou mercados diferentes.
+//   Toda oferta cujo nome bate com "inclui" (e não com "exclui") entra no grupo, inclusive ofertas novas.
+//   medida: "kg", "L" ou "un". Quando os tamanhos mudam, o ranking usa o preço por kg, litro ou unidade.
+//   cat (opcional): só procura nessas categorias.
+var TIPOS = [
+  { id:"arroz", nome:"Arroz branco", medida:"kg", inclui:"^arroz\\b", exclui:"carnaroli|integral|parboilizado|grega|moda", cat:["Mercearia"] },
+  { id:"feijao", nome:"Feijão", medida:"kg", inclui:"^feijao\\b", cat:["Mercearia"] },
+  { id:"acucar", nome:"Açúcar", medida:"kg", inclui:"^acucar\\b", cat:["Mercearia"] },
+  { id:"trigo", nome:"Farinha de trigo", medida:"kg", inclui:"^farinha de trigo" },
+  { id:"oleo", nome:"Óleo de soja", medida:"L", inclui:"^oleo de soja" },
+  { id:"cafe", nome:"Café torrado e moído", medida:"kg", inclui:"^cafe\\b", exclui:"capsula|cappuccino|soluvel" },
+  { id:"leitepo", nome:"Leite em pó", medida:"kg", inclui:"^leite em po", exclui:"desnatado" },
+  { id:"margarina", nome:"Margarina", medida:"kg", inclui:"^margarina" },
+  { id:"achocolatado", nome:"Achocolatado em pó", medida:"kg", inclui:"^achocolatado", cat:["Mercearia"] },
+  { id:"avela", nome:"Creme de avelã", medida:"kg", inclui:"nutella|creme de avela" },
+  { id:"terere", nome:"Erva para tereré", medida:"kg", inclui:"^erva terere" },
+  { id:"mate", nome:"Chá mate", medida:"kg", inclui:"^cha mate" },
+  { id:"cracker", nome:"Biscoito cream cracker", medida:"kg", inclui:"cream cracker" },
+  { id:"wafer", nome:"Biscoito wafer", medida:"kg", inclui:"wafer" },
+  { id:"maionese", nome:"Maionese", medida:"kg", inclui:"^maionese", cat:["Mercearia"] },
+  { id:"ketchup", nome:"Ketchup", medida:"kg", inclui:"^ketchup" },
+  { id:"molho", nome:"Molho de tomate", medida:"kg", inclui:"^molho de tomate", exclui:"passata" },
+  { id:"extrato", nome:"Extrato de tomate", medida:"kg", inclui:"^extrato de tomate" },
+  { id:"milho", nome:"Milho verde em conserva", medida:"kg", inclui:"^milho verde" },
+  { id:"pipoca", nome:"Milho de pipoca", medida:"kg", inclui:"^milho de pipoca" },
+  { id:"codorna", nome:"Ovos de codorna em conserva", medida:"kg", inclui:"^ovos? de codorna" },
+  { id:"pepino", nome:"Pepino em conserva", medida:"kg", inclui:"^pepino.*conserva" },
+  { id:"goiabada", nome:"Goiabada", medida:"kg", inclui:"^goiabada" },
+  { id:"batatapalha", nome:"Batata palha", medida:"kg", inclui:"^batata palha" },
+  { id:"azeite", nome:"Azeite de oliva", medida:"L", inclui:"^azeite\\b" },
+  { id:"bombom", nome:"Caixa de bombons", medida:"kg", inclui:"especialidades|lacta favoritos" },
+  { id:"panetone", nome:"Panetone e chocotone", medida:"kg", inclui:"^panetone/chocotone" },
+  { id:"doceleite", nome:"Doce de leite", medida:"kg", inclui:"^doce de leite" },
+  { id:"guarana", nome:"Guaraná Antarctica", medida:"L", inclui:"guarana antarctica" },
+  { id:"kitubaina", nome:"Refrigerante Kitubaína", medida:"L", inclui:"kitubaina" },
+  { id:"cerveja", nome:"Cerveja em lata", medida:"L", inclui:"^cerveja.*(lata|lta|269)", exclui:"\\bln\\b" },
+  { id:"whisky", nome:"Whisky White Horse", medida:"L", inclui:"^whisky white horse" },
+  { id:"cachaca51", nome:"Cachaça 51", medida:"L", inclui:"^aguardente.*\\b51\\b" },
+  { id:"moscatel", nome:"Espumante moscatel", medida:"L", inclui:"^espumante.*moscatel" },
+  { id:"vinhosuave", nome:"Vinho tinto suave", medida:"L", inclui:"^vinho.*tinto suave", exclui:"\\bkit\\b" },
+  { id:"sucouva", nome:"Suco de uva", medida:"L", inclui:"^suco de uva" },
+  { id:"sorvete", nome:"Sorvete", medida:"L", inclui:"^sorvete" },
+  { id:"lasanha", nome:"Lasanha congelada", medida:"kg", inclui:"^lasanha", cat:["Congelados"] },
+  { id:"paoalho", nome:"Pão de alho", medida:"kg", inclui:"^pao de alho" },
+  { id:"calabresa", nome:"Linguiça calabresa", medida:"kg", inclui:"^linguica calabresa" },
+  { id:"coxa", nome:"Coxa de frango", medida:"kg", inclui:"^coxa de frango" },
+  { id:"coxasobre", nome:"Coxa e sobrecoxa de frango", medida:"kg", inclui:"^coxa e sobrecoxa", exclui:"desossad|assad", cat:["Açougue"] },
+  { id:"coxinhaasa", nome:"Coxinha da asa", medida:"kg", inclui:"^coxinha da asa" },
+  { id:"frango", nome:"Frango inteiro", medida:"kg", inclui:"^frango inteiro" },
+  { id:"tilapia", nome:"Filé de tilápia", medida:"kg", inclui:"tilapia" },
+  { id:"sassami", nome:"Filezinho de frango (sassami)", medida:"kg", inclui:"filezinho" },
+  { id:"peru", nome:"Peru temperado", medida:"kg", inclui:"^peru .*temperado" },
+  { id:"lombo", nome:"Lombo temperado", medida:"kg", inclui:"^lombo.*temperado" },
+  { id:"cremedental", nome:"Creme dental", medida:"kg", inclui:"^creme dental" },
+  { id:"desodorante", nome:"Desodorante aerosol", medida:"L", inclui:"^desodorante.*aerosol" },
+  { id:"sabonete", nome:"Sabonete em barra", medida:"kg", inclui:"^sabonete" },
+  { id:"toalha", nome:"Toalha umedecida", medida:"un", inclui:"^toalh(a|inha) umedecida" },
+  { id:"amaciante", nome:"Amaciante", medida:"L", inclui:"^amaciante", exclui:"concentrado" },
+  { id:"amacconc", nome:"Amaciante concentrado", medida:"L", inclui:"^amaciante.*concentrado" },
+  { id:"desinfetante", nome:"Desinfetante", medida:"L", inclui:"^desinfetante" },
+  { id:"detergente", nome:"Detergente líquido", medida:"L", inclui:"^detergente" },
+  { id:"inseticida", nome:"Inseticida aerosol", medida:"L", inclui:"^inseticida" },
+  { id:"lavaroupa", nome:"Lava-roupas líquido", medida:"L", inclui:"^lava.roupas? liquido" },
+  { id:"sabaopo", nome:"Sabão em pó", medida:"kg", inclui:"^sabao em po" },
+  { id:"limpador", nome:"Limpador perfumado", medida:"L", inclui:"^limpador.*perfumado" },
+  { id:"sanitaria", nome:"Água sanitária", medida:"L", inclui:"^agua sanitaria" },
+  { id:"racao", nome:"Ração seca para cães", medida:"kg", inclui:"^racao", exclui:"sache" }
 ];
 var OFERTAS = [
   { mercado:"atacadao", produto:"Kiwi", un:"bandeja 550 g", cat:"Hortifrúti", de:14.90, por:13.90, obs:"Preço no app. Com cartão Atacadão, Carrefour ou Sam’s Club: R$ 12,50. Máximo de 6 un. por cliente.", inicio:"2026-12-17", fim:"2026-12-17", fonte:"A" },
@@ -922,6 +1002,47 @@ var Promo = (function(){
     var empate = melhor ? com.filter(function(k){ return porMercado[k].por === melhor.por; }) : [];
     return { itens: itens, porMercado: porMercado, com: com, sem: sem, melhor: melhor, unico: com.length === 1, empate: empate };
   }
+  // tamanho da embalagem em kg, L ou unidades, lido de "un" e do nome (ex.: "5 kg", "900 ml", "15x269 ml", "kg")
+  var UNID = { kg:["kg",1], g:["kg",.001], gr:["kg",.001], l:["L",1], lt:["L",1], litro:["L",1], litros:["L",1], ml:["L",.001], un:["un",1], und:["un",1], unid:["un",1] };
+  function num(s, u){
+    if (/^\d{1,3},\d{3}$/.test(s) && (u === "ml" || u === "g" || u === "gr")) return Number(s.replace(",", ""));
+    return Number(s.replace(",", "."));
+  }
+  function tamanho(o){
+    var t = normal((o.un || "") + " " + (o.produto || ""));
+    var m = t.match(/(\d+)\s*x\s*(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|lt|l)\b/);
+    if (m) { var a = UNID[m[3]]; return { medida: a[0], qtd: Number(m[1]) * num(m[2], m[3]) * a[1] }; }
+    m = t.match(/(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|litros|litro|lt|l|und|unid|un)\b/);
+    if (m) { var b = UNID[m[2]]; return { medida: b[0], qtd: num(m[1], m[2]) * b[1] }; }
+    if (/(^|[^a-z])kg\b/.test(t)) return { medida: "kg", qtd: 1 };
+    return null;
+  }
+  // agrupa sozinho as ofertas do mesmo tipo (TIPOS) e faz o ranking de cada grupo
+  function agrupar(tipos, lista, dia, base){
+    var grupos = [];
+    tipos.forEach(function(tp){
+      var inc = new RegExp(tp.inclui), exc = tp.exclui ? new RegExp(tp.exclui) : null;
+      var itens = [];
+      lista.forEach(function(o){
+        if (!ativa(o, dia, base)) return;
+        if (tp.cat && tp.cat.indexOf(o.cat) < 0) return;
+        var t = normal(o.produto + " " + (o.un || ""));
+        if (!inc.test(t) || (exc && exc.test(t))) return;
+        var tm = tamanho(o);
+        if (!tm || tm.medida !== tp.medida || !(tm.qtd > 0)) return;
+        itens.push({ o: o, qtd: tm.qtd, ppu: o.por / tm.qtd });
+      });
+      if (itens.length < 2) return;
+      var porTam = itens.some(function(x){ return Math.abs(x.qtd - itens[0].qtd) > 1e-9; });
+      itens.sort(function(x, y){ return (porTam ? x.ppu - y.ppu : x.o.por - y.o.por) || x.o.por - y.o.por; });
+      var val = function(x){ return porTam ? Math.round(x.ppu * 100) : Math.round(x.o.por * 100); };
+      var empate = itens.filter(function(x){ return val(x) === val(itens[0]); }).map(function(x){ return x.o.mercado; })
+                        .filter(function(k, i, a){ return a.indexOf(k) === i; });
+      grupos.push({ tipo: tp, itens: itens, porTamanho: porTam, melhor: itens[0], empate: empate });
+    });
+    return grupos;
+  }
+  function porUnidade(x, medida){ return reais(x.ppu).replace(/\s/g, " ") + "/" + medida; }
   var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   function reais(v){ return brl.format(v).replace(/\u00a0/g, " "); }
   function dataCurta(d){
@@ -947,7 +1068,7 @@ var Promo = (function(){
   function linkWhats(texto){ return "https://wa.me/?text=" + encodeURIComponent(texto); }
   return { hoje:hoje, addDias:addDias, data:data, off:off, ativa:ativa, desconto:desconto, normal:normal, filtrar:filtrar,
            ordenar:ordenar, comparar:comparar, reais:reais, dataCurta:dataCurta, dataBR:dataBR, validade:validade,
-           nomeItem:nomeItem, textoOferta:textoOferta, linkWhats:linkWhats };
+           nomeItem:nomeItem, textoOferta:textoOferta, linkWhats:linkWhats, tamanho:tamanho, agrupar:agrupar, porUnidade:porUnidade };
 })();
 if (typeof module !== "undefined") module.exports = Promo;
 </script>
@@ -1022,9 +1143,34 @@ function destaque(dia){
   $("hl-wa").href = Promo.linkWhats(linhas.join("\n"));
   $("hl-wa").innerHTML = waIcon + "Compartilhar os leites no WhatsApp";
 }
+const CMP_PASSO = 6;
+let cmpTodos = false;
+function comparativos(f){
+  const q = Promo.normal(f.busca).split(/\s+/).filter(Boolean);
+  const vis = OFERTAS.filter(o => f.mercados.includes(o.mercado));
+  const grupos = Promo.agrupar(TIPOS, vis, f.dia, base).filter(g => {
+    if (f.cat !== "todas" && !g.itens.some(x => x.o.cat === f.cat)) return false;
+    const t = Promo.normal(g.tipo.nome + " " + g.itens.map(x => [x.o.produto, x.o.nome, x.o.marca].filter(Boolean).join(" ")).join(" "));
+    return q.every(w => t.includes(w));
+  }).sort((a, b) => b.itens.length - a.itens.length || a.tipo.nome.localeCompare(b.tipo.nome, "pt-BR"));
+  $("cmpbox").hidden = grupos.length === 0;
+  $("cmp-mais").hidden = cmpTodos || grupos.length <= CMP_PASSO;
+  $("cmp-mais").textContent = "Ver todos os comparativos (" + grupos.length + ")";
+  $("cmp").innerHTML = (cmpTodos ? grupos : grupos.slice(0, CMP_PASSO)).map(g => {
+    const med = g.tipo.medida;
+    const m = g.melhor.o;
+    const quem = `<span class="quem">${g.empate.length > 1 ? `Mesmo preço em ${esc(juntar(g.empate.map(curto)))}` : `Melhor preço: ${esc(curto(m.mercado))}`}</span>`;
+    const img = m.foto && FOTOS[m.foto] ? `<img src="${esc(FOTOS[m.foto])}" alt="${esc(m.nome || m.produto)}">` : "";
+    const ppu = g.porTamanho ? `<span class="ppu">${esc(Promo.porUnidade(g.melhor, med))}</span>` : "";
+    const verd = `<div class="top1">${img}<div>${quem}<div class="pn">${esc(m.nome || m.produto)}</div><div class="pm">${m.marca ? "Marca: " + esc(m.marca) + " · " : ""}${esc(m.un || "")}</div><b>${esc(Promo.reais(m.por))}</b>${ppu}</div></div>`;
+    const lis = g.itens.map((x, i) => `<li><span class="it"><span class="pos">${i + 1}º</span><span><b>${esc(curto(x.o.mercado))}</b> · ${esc(Promo.nomeItem(x.o))}${g.porTamanho ? `<span class="ppu">${esc(Promo.porUnidade(x, med))}</span>` : ""}</span></span><span>${esc(Promo.reais(x.o.por))}</span></li>`).join("");
+    return `<div class="hc"><h3>${esc(g.tipo.nome)}</h3><div class="verd">${verd}</div><p class="rkh">Ranking de preço${g.porTamanho ? " por " + (med === "un" ? "unidade" : med === "L" ? "litro" : "kg") : ""}</p><ol class="rk">${lis}</ol></div>`;
+  }).join("");
+}
 function render(){
   const f = estado();
   destaque(f.dia);
+  comparativos(f);
   atual = Promo.ordenar(Promo.filtrar(OFERTAS, f, base), f.ordem);
   const diaTxt = f.dia === 0 ? "hoje" : "amanhã";
   $("conta").textContent = atual.length + (atual.length === 1 ? " oferta " : " ofertas ") + "para " + diaTxt;
@@ -1059,6 +1205,7 @@ function render(){
 document.addEventListener("input", () => { mostrar = PASSO; render(); });
 document.addEventListener("change", () => { mostrar = PASSO; render(); });
 $("mais").addEventListener("click", () => { mostrar += PASSO; render(); });
+$("cmp-mais").addEventListener("click", () => { cmpTodos = true; render(); });
 addEventListener("claude:export", e => e.detail.setRows("#lista", atual.map(o => ({
   "Mercado": nomeM(o.mercado), "Produto": o.nome || o.produto, "Marca": o.marca || "", "Unidade": o.un, "Categoria": o.cat,
   "De": o.de ? Promo.reais(o.de) : "", "Por": Promo.reais(o.por), "Observação": o.obs || "",
