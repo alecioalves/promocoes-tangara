@@ -242,10 +242,8 @@ footer p{margin:0 0 6px}
  </div>
 </header>
 
-<section class="hl band" aria-labelledby="hl-t">
+<section class="hl band" aria-label="Comparação de preços dos leites">
  <div class="wrap">
-  <h2 id="hl-t">Onde está mais barato: leites</h2>
-  <p class="sub" id="hl-sub"></p>
   <div class="hlg" id="hl"></div>
   <a class="wa" id="hl-wa" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
  </div>
@@ -1002,7 +1000,6 @@ function estado(){
 }
 function destaque(dia){
   const diaTxt = dia === 0 ? "hoje" : "amanhã";
-  $("hl-sub").textContent = "Menor preço de " + diaTxt + ", do mais barato ao mais caro.";
   const linhas = ["Leites mais baratos " + (dia === 0 ? "hoje" : "amanhã") + " em Tangará:"];
   $("hl").innerHTML = DESTAQUES.map(d => {
     const c = Promo.comparar(d.id, OFERTAS, dia, base, chaves);
