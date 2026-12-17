@@ -20,7 +20,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1200px;margin:0 auto}
-header{background:var(--brand);color:var(--brandInk);padding-block:22px 18px}
+header{background:var(--brand);color:var(--brandInk);padding-block:18px 18px}
 header .top{display:flex;align-items:center;gap:14px;justify-content:space-between}
 h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
 header p{margin:6px 0 0;font-size:15px;font-weight:500;color:rgb(255 255 255 / .78)}
@@ -100,18 +100,141 @@ main{padding-block:18px 40px}
 .more a svg{color:#fff}
 footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft);font-size:13px}
 footer p{margin:0 0 6px}
+.herobox{border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0 / .25);line-height:0}
+.hero{display:block;width:100%;height:auto}
+.hero-m{display:none}
+@media (max-width:760px){.hero-d{display:none}.hero-m{display:block}.herobox{border-radius:16px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
-  <div class="top">
-   <div>
-    <h1>Promoções de Tangará</h1>
-    <p id="fontes">As ofertas dos mercados da cidade, num lugar só.</p>
-   </div>
-   <svg class="tag" viewBox="0 0 80 64" aria-hidden="true"><path d="M8 6h44l22 26-22 26H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#141414"/><path d="M10 10h40l18 22-18 22H10z" fill="#ffffff"/><circle cx="56" cy="32" r="4" fill="#141414"/><text x="30" y="40" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="22" fill="#d8381a">%</text></svg>
+  <div class="herobox">
+<svg class="hero hero-d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" role="img" aria-label="Promoções de Tangará. As melhores ofertas dos mercados de Tangará da Serra, todo dia.">
+<defs>
+<linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0a3b24"/><stop offset=".55" stop-color="#0d4a2e"/><stop offset="1" stop-color="#11603a"/></linearGradient>
+<radialGradient id="dglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2fb36a" stop-opacity=".45"/><stop offset="1" stop-color="#2fb36a" stop-opacity="0"/></radialGradient>
+<pattern id="ddots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity=".07"/></pattern>
+<filter id="dsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#021a0f" flood-opacity=".45"/></filter>
+<linearGradient id="dtag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb5c"/><stop offset="1" stop-color="#ffc928"/></linearGradient>
+</defs>
+<rect width="1920" height="600" fill="url(#dbg)"/>
+<rect width="1920" height="600" fill="url(#ddots)"/>
+<circle cx="1480" cy="250" r="520" fill="url(#dglow)"/>
+<circle cx="1560" cy="300" r="330" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"/>
+<circle cx="1560" cy="300" r="430" fill="none" stroke="#ffffff" stroke-opacity=".04" stroke-width="2"/>
+<g transform="translate(150 0)">
+<rect x="0" y="132" width="336" height="44" rx="22" fill="#ffffff" fill-opacity=".1"/>
+<circle cx="26" cy="154" r="6" fill="#ffd23f"/>
+<text x="44" y="161" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="19" fill="#ffffff" letter-spacing="2.2">TANGARÁ DA SERRA · MT</text>
+<text x="-6" y="296" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="118" fill="#ffffff" letter-spacing="-3.5">Promoções</text>
+<text x="-6" y="410" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="118" fill="#ffffff" letter-spacing="-3.5">de <tspan fill="#ffd23f">Tangará</tspan></text>
+<text x="0" y="476" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="31" fill="#ffffff" fill-opacity=".8">As melhores ofertas dos mercados de Tangará da Serra, todo dia.</text>
+</g>
+<g transform="translate(1270 70)"><g transform="scale(1.0)">
+<g filter="url(#dsh)" transform="rotate(-4 240 210)">
+<rect x="0" y="0" width="480" height="440" rx="28" fill="#ffffff"/>
+<rect x="36" y="40" width="120" height="12" rx="6" fill="#16201b" fill-opacity=".35"/>
+<text x="36" y="104" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" fill="#16201b" letter-spacing="-0.5">Menor preço</text>
+<g transform="translate(36 150)">
+<rect x="0" y="0" width="408" height="1.5" fill="#e6e9e5"/>
+<circle cx="24" cy="44" r="22" fill="#009c3b"/><text x="24" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#ffffff">1º</text>
+<rect x="64" y="28" width="190" height="13" rx="6.5" fill="#16201b" fill-opacity="0.85"/>
+<rect x="64" y="50" width="130" height="10" rx="5" fill="#16201b" fill-opacity=".18"/>
+<rect x="340" y="30" width="68" height="26" rx="8" fill="#ffd23f"/>
+</g><g transform="translate(36 242)">
+<rect x="0" y="0" width="408" height="1.5" fill="#e6e9e5"/>
+<circle cx="24" cy="44" r="22" fill="#eef1ee"/><text x="24" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#16201b">2º</text>
+<rect x="64" y="28" width="140" height="13" rx="6.5" fill="#16201b" fill-opacity="0.55"/>
+<rect x="64" y="50" width="80" height="10" rx="5" fill="#16201b" fill-opacity=".18"/>
+<rect x="340" y="30" width="68" height="26" rx="8" fill="#f1f3f0"/>
+</g><g transform="translate(36 334)">
+<rect x="0" y="0" width="408" height="1.5" fill="#e6e9e5"/>
+<circle cx="24" cy="44" r="22" fill="#eef1ee"/><text x="24" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#16201b">3º</text>
+<rect x="64" y="28" width="100" height="13" rx="6.5" fill="#16201b" fill-opacity="0.55"/>
+<rect x="64" y="50" width="40" height="10" rx="5" fill="#16201b" fill-opacity=".18"/>
+<rect x="340" y="30" width="68" height="26" rx="8" fill="#f1f3f0"/>
+</g>
+</g>
+<g filter="url(#dsh)" transform="translate(330 300) rotate(9)">
+<path d="M0 22a22 22 0 0 1 22-22h178l62 74-62 74H22a22 22 0 0 1-22-22z" fill="url(#dtag)"/>
+<circle cx="214" cy="74" r="11" fill="#0d4a2e"/>
+<text x="28" y="66" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" fill="#16201b" fill-opacity=".7">a partir de</text>
+<text x="26" y="112" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="46" fill="#16201b" letter-spacing="-1">R$</text>
+<rect x="100" y="84" width="76" height="30" rx="8" fill="#16201b" fill-opacity=".14"/>
+</g>
+<g filter="url(#dsh)" transform="translate(-84 -56)">
+<circle cx="70" cy="70" r="70" fill="#009c3b"/>
+<circle cx="70" cy="70" r="58" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="70" y="90" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="60" fill="#ffffff">%</text>
+</g>
+</g></g>
+</svg>
+<svg class="hero hero-m" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" role="img" aria-label="Promoções de Tangará. As melhores ofertas dos mercados de Tangará da Serra, todo dia.">
+<defs>
+<linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0a3b24"/><stop offset=".55" stop-color="#0d4a2e"/><stop offset="1" stop-color="#11603a"/></linearGradient>
+<radialGradient id="mglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2fb36a" stop-opacity=".45"/><stop offset="1" stop-color="#2fb36a" stop-opacity="0"/></radialGradient>
+<pattern id="mdots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity=".07"/></pattern>
+<filter id="msh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#021a0f" flood-opacity=".45"/></filter>
+<linearGradient id="mtag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdb5c"/><stop offset="1" stop-color="#ffc928"/></linearGradient>
+</defs>
+<rect width="1080" height="720" fill="url(#mbg)"/>
+<rect width="1080" height="720" fill="url(#mdots)"/>
+<circle cx="860" cy="380" r="420" fill="url(#mglow)"/>
+<circle cx="860" cy="400" r="300" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"/>
+<g transform="translate(72 0)">
+<rect x="0" y="72" width="336" height="44" rx="22" fill="#ffffff" fill-opacity=".1"/>
+<circle cx="26" cy="94" r="6" fill="#ffd23f"/>
+<text x="44" y="101" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="19" fill="#ffffff" letter-spacing="2.2">TANGARÁ DA SERRA · MT</text>
+<text x="-5" y="226" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="104" fill="#ffffff" letter-spacing="-3">Promoções</text>
+<text x="-5" y="328" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="104" fill="#ffffff" letter-spacing="-3">de <tspan fill="#ffd23f">Tangará</tspan></text>
+<text x="0" y="392" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="31" fill="#ffffff" fill-opacity=".8">As melhores ofertas dos mercados</text>
+<text x="0" y="434" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="31" fill="#ffffff" fill-opacity=".8">de Tangará da Serra, todo dia.</text>
+</g>
+<g transform="translate(690 250)"><g transform="scale(0.62)">
+<g filter="url(#msh)" transform="rotate(-4 240 210)">
+<rect x="0" y="0" width="480" height="440" rx="28" fill="#ffffff"/>
+<rect x="36" y="40" width="120" height="12" rx="6" fill="#16201b" fill-opacity=".35"/>
+<text x="36" y="104" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" fill="#16201b" letter-spacing="-0.5">Menor preço</text>
+<g transform="translate(36 150)">
+<rect x="0" y="0" width="408" height="1.5" fill="#e6e9e5"/>
+<circle cx="24" cy="44" r="22" fill="#009c3b"/><text x="24" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#ffffff">1º</text>
+<rect x="64" y="28" width="190" height="13" rx="6.5" fill="#16201b" fill-opacity="0.85"/>
+<rect x="64" y="50" width="130" height="10" rx="5" fill="#16201b" fill-opacity=".18"/>
+<rect x="340" y="30" width="68" height="26" rx="8" fill="#ffd23f"/>
+</g><g transform="translate(36 242)">
+<rect x="0" y="0" width="408" height="1.5" fill="#e6e9e5"/>
+<circle cx="24" cy="44" r="22" fill="#eef1ee"/><text x="24" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#16201b">2º</text>
+<rect x="64" y="28" width="140" height="13" rx="6.5" fill="#16201b" fill-opacity="0.55"/>
+<rect x="64" y="50" width="80" height="10" rx="5" fill="#16201b" fill-opacity=".18"/>
+<rect x="340" y="30" width="68" height="26" rx="8" fill="#f1f3f0"/>
+</g><g transform="translate(36 334)">
+<rect x="0" y="0" width="408" height="1.5" fill="#e6e9e5"/>
+<circle cx="24" cy="44" r="22" fill="#eef1ee"/><text x="24" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#16201b">3º</text>
+<rect x="64" y="28" width="100" height="13" rx="6.5" fill="#16201b" fill-opacity="0.55"/>
+<rect x="64" y="50" width="40" height="10" rx="5" fill="#16201b" fill-opacity=".18"/>
+<rect x="340" y="30" width="68" height="26" rx="8" fill="#f1f3f0"/>
+</g>
+</g>
+<g filter="url(#msh)" transform="translate(330 300) rotate(9)">
+<path d="M0 22a22 22 0 0 1 22-22h178l62 74-62 74H22a22 22 0 0 1-22-22z" fill="url(#mtag)"/>
+<circle cx="214" cy="74" r="11" fill="#0d4a2e"/>
+<text x="28" y="66" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="22" fill="#16201b" fill-opacity=".7">a partir de</text>
+<text x="26" y="112" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="46" fill="#16201b" letter-spacing="-1">R$</text>
+<rect x="100" y="84" width="76" height="30" rx="8" fill="#16201b" fill-opacity=".14"/>
+</g>
+<g filter="url(#msh)" transform="translate(-84 -56)">
+<circle cx="70" cy="70" r="70" fill="#009c3b"/>
+<circle cx="70" cy="70" r="58" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="70" y="90" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="60" fill="#ffffff">%</text>
+</g>
+</g></g>
+</svg>
   </div>
+  <h1 class="sr">Promoções de Tangará</h1>
   <div class="tabs" role="radiogroup" aria-label="Dia">
    <label><input class="vh" type="radio" name="dia" id="dia-hoje" value="0" checked><span>Hoje<small id="lbl-hoje"></small></span></label>
    <label><input class="vh" type="radio" name="dia" id="dia-amanha" value="1"><span>Amanhã<small id="lbl-amanha"></small></span></label>
