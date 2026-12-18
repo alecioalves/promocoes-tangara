@@ -25,6 +25,7 @@ header .top{display:flex;align-items:center;gap:14px;justify-content:space-betwe
 h1{font-size:clamp(28px,6.4vw,42px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
 header p{margin:6px 0 0;font-size:15px;font-weight:500;color:rgb(255 255 255 / .78)}
 .tag{width:64px;height:auto;flex:none}
+header .upd{margin:10px 0 0;font-size:13px;font-weight:600;color:rgb(255 255 255 / .8)}
 .tabs{display:flex;gap:4px;margin-top:18px;padding:4px;border-radius:14px;background:rgb(255 255 255 / .12);max-width:440px}
 .tabs label{flex:1}
 input.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -245,6 +246,7 @@ footer p{margin:0 0 6px}
    <label><input class="vh" type="radio" name="dia" id="dia-hoje" value="0" checked><span>Hoje<small id="lbl-hoje"></small></span></label>
    <label><input class="vh" type="radio" name="dia" id="dia-amanha" value="1"><span>Amanhã<small id="lbl-amanha"></small></span></label>
   </div>
+  <p class="upd" id="atualizado"></p>
  </div>
 </header>
 
@@ -316,6 +318,8 @@ var FOTOS = {
      fonte    chave de FONTES;  pag  página do encarte (opcional)
      grupo    chave de DESTAQUES, para entrar na comparação do topo (opcional)
      nome, marca, foto  nome para exibir, marca e chave de FOTOS (opcionais) */
+// Data e hora (horário de Cuiabá) em que chegaram os últimos encartes. Atualize a cada leva nova.
+var ATUALIZADO = "18/12/2026 às 10:46";
 // Botões de compartilhar no WhatsApp: true mostra, false esconde
 var WHATSAPP = false;
 var MERCADOS = {
@@ -1251,6 +1255,7 @@ let mostrar = PASSO, atual = [];
 
 $("lbl-hoje").textContent = Promo.dataCurta(base);
 $("lbl-amanha").textContent = Promo.dataCurta(Promo.addDias(base, 1));
+$("atualizado").textContent = "Atualizado: " + ATUALIZADO;
 $("rodape").innerHTML = "<p>Preços copiados dos encartes dos mercados. Confira na loja antes de comprar.</p>";
 const comOferta = chaves.filter(k => OFERTAS.some(o => o.mercado === k));
 
